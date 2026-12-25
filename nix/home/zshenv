@@ -1,0 +1,15 @@
+typeset -U path PATH
+[[ -r "$HOME/.vite-plus/env" ]] && source "$HOME/.vite-plus/env"
+path=(
+    /etc/profiles/per-user/$USER/bin
+    /run/current-system/sw/bin
+    "$HOME/.nix-profile/bin"
+    "$HOME/.local/bin"
+    "$HOME/.composer/vendor/bin"
+    "$HOME/.cargo/bin"
+    "$HOME/.bun/bin"
+    "/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+    "/Applications/OrbStack.app/Contents/MacOS/bin"
+    "/Applications/Ollama.app/Contents/Resources"
+    $path
+)

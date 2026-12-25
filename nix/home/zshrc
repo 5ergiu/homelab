@@ -1,0 +1,28 @@
+[[ -o interactive ]] || return
+typeset -U path PATH fpath
+for _site in /etc/profiles/per-user/$USER/share/zsh/site-functions /run/current-system/sw/share/zsh/site-functions; do
+    [[ -d $_site ]] && fpath=("$_site" $fpath)
+done
+unset _site
+[[ -r "$HOME/.orbstack/shell/init.zsh" ]] && source "$HOME/.orbstack/shell/init.zsh"
+
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt append_history share_history extended_history
+setopt hist_ignore_dups hist_ignore_space hist_reduce_blanks
+export EDITOR=nvim VISUAL=nvim
+[[ -t 0 ]] && export GPG_TTY="$(tty)"
+export CARGO_PROFILE_DEV_DEBUG=line-tables-only
+
+autoload -Uz compinit
+compinit
+zmodload zsh/complist
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+bindkey '^[[A' up-line-or-search
+bindkey '^[[B' down-line-or-search
+[[ -r "$HOME/.vite-plus/completion/_vp" ]] && source "$HOME/.vite-plus/completion/_vp"
+source "$HOME/.zsh/aliases.zsh"
+eval "$(zoxide init zsh)"
+eval "$(starship init zsh)"

@@ -1,0 +1,1 @@
+../nix/maintenance/discord-notify.py

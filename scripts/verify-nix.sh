@@ -1,0 +1,1 @@
+../nix/maintenance/verify-nix.sh

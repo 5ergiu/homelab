@@ -1,0 +1,3 @@
+# nix-darwin sets up the system environment in /etc/zprofile.
+[[ -r /etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh ]] &&
+    source /etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh

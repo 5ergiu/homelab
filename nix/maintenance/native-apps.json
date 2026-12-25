@@ -1,0 +1,54 @@
+{
+  "Freelens": {
+    "id": "app.freelens.Freelens",
+    "team": "TFR6NT55MB"
+  },
+  "GeForceNOW": {
+    "id": "com.nvidia.gfnpc.mall",
+    "team": "6KR3T733EC"
+  },
+  "GitHub Copilot": {
+    "id": "com.github.githubapp",
+    "team": "VEKTX9H2N7"
+  },
+  "Google Chrome": {
+    "id": "com.google.Chrome",
+    "team": "EQHXZ8M8AV"
+  },
+  "Microsoft Teams": {
+    "id": "com.microsoft.teams2",
+    "team": "UBF8T346G9"
+  },
+  "Ollama": {
+    "id": "com.electron.ollama",
+    "team": "3MU9H2V9Y9"
+  },
+  "OrbStack": {
+    "id": "dev.kdrag0n.MacVirt",
+    "team": "HUAQ24HBR6"
+  },
+  "Orca": {
+    "id": "com.stablyai.orca",
+    "team": "6CX3WHS9HZ"
+  },
+  "Raycast": {
+    "id": "com.raycast.macos",
+    "team": "SY64MV22J9"
+  },
+  "TablePlus": {
+    "id": "com.tinyapp.TablePlus",
+    "team": "3X57WP8E8V"
+  },
+  "Tailscale": {
+    "id": "io.tailscale.ipn.macsys",
+    "team": "W5364U7YZB"
+  },
+  "Visual Studio Code": {
+    "id": "com.microsoft.VSCode",
+    "team": "UBF8T346G9"
+  },
+  "Zed": {
+    "id": "dev.zed.Zed",
+    "team": "MQ55VZLNZQ"
+  }
+}

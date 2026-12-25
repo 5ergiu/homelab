@@ -1,0 +1,8 @@
+.DS_Store
+.env
+backups/
+logs/
+*.log
+result
+result-*
+__pycache__/

@@ -1,0 +1,131 @@
+# Keep the original flowing prompt; extra project details yield to input space.
+add_newline = false
+command_timeout = 500
+palette = 'macchiato'
+format = '$os$username$hostname$kubernetes$directory$git_branch$git_status$git_state$docker_context$jobs$status$character'
+right_format = '$nodejs$bun$rust$python$swift$cmd_duration'
+continuation_prompt = '[…](muted) '
+
+[palettes.macchiato]
+cyan = '#8bd5ca'
+blue = '#8aadf4'
+purple = '#c6a0f6'
+green = '#a6da95'
+yellow = '#eed49f'
+red = '#ed8796'
+muted = '#8087a2'
+
+[os]
+disabled = false
+format = '[$symbol](bold cyan) '
+
+[os.symbols]
+Windows = ''
+Arch = '󰣇'
+Ubuntu = ''
+Macos = '󰀵'
+
+[username]
+format = '[$user]($style) '
+style_user = 'bold white'
+style_root = 'bold red'
+show_always = true
+
+[hostname]
+ssh_only = false
+format = 'on [$hostname](bold yellow) '
+
+[directory]
+style = 'bold cyan'
+truncation_length = 3
+truncation_symbol = '…/'
+truncate_to_repo = true
+home_symbol = '󰋜 ~'
+read_only = ' '
+read_only_style = 'bold red'
+format = 'at [$path]($style)[$read_only]($read_only_style) '
+
+[git_branch]
+symbol = ' '
+style = 'bold green'
+format = 'via [$symbol$branch(:$remote_branch)]($style) '
+truncation_length = 32
+truncation_symbol = '…'
+
+[git_status]
+style = 'bold yellow'
+format = '(\([$all_status$ahead_behind]($style)\) )'
+conflicted = '[ conflicted=${count}](bold red) '
+staged = '[󰐗 staged=${count}](green) '
+modified = '[󰛿 modified=${count}](yellow) '
+untracked = '[󰋗 untracked=${count}](red) '
+renamed = '[󱍸 renamed=${count}](yellow) '
+deleted = '[󰍶 deleted=${count}](red) '
+stashed = '[ stashed=${count}](blue) '
+ahead = '[ ahead=${count}](green) '
+behind = '[ behind=${count}](yellow) '
+diverged = '[ ahead=${ahead_count}  behind=${behind_count}](yellow) '
+
+[git_state]
+style = 'bold red'
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+
+# Keep active cluster context visible as a safety cue; this reads local config only.
+[kubernetes]
+disabled = false
+symbol = '󱃾 '
+style = 'bold purple'
+format = 'via [$symbol$context( \($namespace\))]($style) '
+
+[docker_context]
+symbol = ' '
+style = 'blue'
+format = '[$symbol$context]($style) '
+only_with_files = true
+
+[nodejs]
+symbol = ' '
+style = 'green'
+format = '[$symbol$version]($style) '
+
+[bun]
+symbol = ' '
+style = 'yellow'
+format = '[$symbol$version]($style) '
+
+[rust]
+symbol = ' '
+style = 'red'
+format = '[$symbol$version]($style) '
+
+[python]
+symbol = ' '
+style = 'blue'
+format = '[$symbol$version( \($virtualenv\))]($style) '
+
+[swift]
+symbol = ' '
+style = 'red'
+format = '[$symbol$version]($style) '
+
+[cmd_duration]
+min_time = 2000
+style = 'yellow'
+format = '[took $duration]($style) '
+
+[jobs]
+symbol = 'jobs:'
+number_threshold = 1
+style = 'bold blue'
+format = '[$symbol$number]($style) '
+
+[status]
+disabled = false
+symbol = 'exit:'
+style = 'bold red'
+format = '[$symbol$status]($style) '
+
+[character]
+success_symbol = ''
+error_symbol = ''
+vimcmd_symbol = '[NORMAL](bold purple) '

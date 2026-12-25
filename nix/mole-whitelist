@@ -1,0 +1,53 @@
+# Paths mole must never treat as cache. One glob per line, absolute or `~`-relative.
+#
+# Mole loads its built-in protection list only while NO user whitelist file
+# exists: `~/.config/mole/whitelist` replaces the defaults and is merged with
+# just its 6 always-on safety patterns. So the first section below restores
+# mole's own defaults verbatim, and the second adds what this machine cannot
+# afford to lose.
+#
+# Home Manager activation appends these defaults without removing local choices.
+# This file lives inside the Nix flake so pure evaluation can include it.
+
+# --- Mole's defaults, restored (base.sh DEFAULT_WHITELIST_PATTERNS) ----------
+~/Library/Caches/ms-playwright*
+~/.gradle/caches/*
+~/.gradle/daemon/*
+~/.ollama/models/*
+~/Library/Caches/com.nssurge.surge-mac/*
+~/Library/Application Support/com.nssurge.surge-mac/*
+~/Library/Caches/org.R-project.R/R/renv/*
+~/Library/Caches/JetBrains*
+~/Library/Caches/com.jetbrains.toolbox*
+~/Library/Caches/tealdeer/tldr-pages
+~/Library/Application Support/JetBrains*
+~/Library/Caches/com.apple.finder
+~/Library/Mobile Documents*
+
+# --- Homelab protections ------------------------------------------------------
+
+# Job state: monitor state.
+~/Library/Application Support/Homelab/*
+
+# Nix owns these profiles and apps; only Nix garbage collection may prune its store.
+/nix/*
+~/.nix-profile
+~/.local/state/nix/*
+~/.config/nix/*
+/Applications/Nix Apps/*
+
+# Job logs. Losing these removes the only evidence of why a nightly run failed.
+~/Library/Logs/homelab/*
+
+# Source checkouts and external volumes.
+~/code/*
+~/homelab/*
+/Volumes/*
+
+# User launchd jobs and their local configuration.
+~/Library/LaunchAgents/*
+
+# XDG caches hold Git repositories and databases (Nix) and multi-gigabyte model
+# weights (Hugging Face); pruning them breaks tools or forces long re-downloads.
+~/.cache/*
+~/Library/Caches/ms-playwright/*

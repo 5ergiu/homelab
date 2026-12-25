@@ -1,0 +1,37 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS maintenance and recovery
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Nix
+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - name: Check the published files and workflow
+        run: |
+          nix shell path:./nix#test-tools -c gitleaks dir --redact --no-banner .
+          nix shell path:./nix#test-tools -c actionlint
+      - name: Evaluate both profiles and build the cleanup app
+        run: |
+          nix flake check --no-build --no-write-lock-file path:./nix
+          nix build --no-link --no-write-lock-file path:./nix#checks.aarch64-darwin.disk-cleanup-app
+      - name: Exercise backup, recovery, update and cleanup fixtures
+        run: |
+          bash -n scripts/recover-mac.sh
+          for script in nix/maintenance/*.sh; do zsh -n "$script"; done
+          nix shell path:./nix#test-tools -c python3 -B -m unittest discover -s nix/tests
+          nix shell path:./nix#test-tools -c zsh scripts/test-disk-cleanup.sh
