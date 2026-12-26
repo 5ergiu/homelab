@@ -31,3 +31,9 @@ Nix manages command-line tools. Install GUI applications through their vendor or
 4. Sign in to the graphical session so user launch agents can start. PostgreSQL listens on localhost and a Unix socket, Redis binds to loopback, and the optional Ollama service uses the vendor application when installed.
 
 Server data and job receipts live under `~/Library/Application Support/Homelab`. Service and cleanup logs are in `~/Library/Logs/homelab`. The active Nix source is available at `/etc/homelab/source`.
+
+### Optional Keepsake photo updates
+
+Follow the [Keepsake setup guide](https://github.com/5ergiu/keepsake#build-and-configure) to install the native app at `~/Applications/Keepsake.app`, authorize Photos in the foreground and complete the initial curation. Set `"keepsake": true` alongside `"homelab": true` in the operator's host settings before switching. The regular server profile runs the app as the signed-in user at 19:15 local time on the first day of each month. The workstation and recovery profiles leave the job disabled.
+
+The job checks for new or changed photos, uses cached previews, and adds missing selections to existing managed albums. It skips interactive authorization and artwork downloads. To pause, set `"keepsake": false` and switch. Inspect the job with `launchctl print gui/$(id -u)/org.example.homelab.keepsake`. The app stores private state under `~/Library/Application Support/Keepsake` and exports under `~/Pictures/Keepsake`. Both stay outside the homelab backup set. Preserve them separately when migrating the app.

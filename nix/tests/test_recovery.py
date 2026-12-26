@@ -301,13 +301,15 @@ class PortableNixProfileTests(unittest.TestCase):
     def test_background_backups_are_enabled_only_for_the_active_server_profile(self):
         expression = """c: {
           backups = c.home-manager.users.replacement.launchd.agents ? state-backup;
+          curator = c.launchd.user.agents.keepsake.serviceConfig.ProgramArguments or [];
+          schedule = c.launchd.user.agents.keepsake.serviceConfig.StartCalendarInterval or null;
           runners = builtins.attrNames c.services.github-runners;
         }"""
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder).resolve() / "nix"
             shutil.copytree(ROOT / "nix", source, symlinks=True,
                             ignore=shutil.ignore_patterns("__pycache__", "result"))
-            (source / "host.json").write_text('{"username": "replacement", "homelab": true}')
+            (source / "host.json").write_text('{"username": "replacement", "homelab": true, "keepsake": true}')
             for name in ("mac-mini", "mac-mini-recovery"):
                 with self.subTest(profile=name):
                     result = subprocess.check_output(
@@ -315,7 +317,14 @@ class PortableNixProfileTests(unittest.TestCase):
                          f"path:{source}#darwinConfigurations.{name}.config", "--apply", expression],
                         text=True,
                     )
-                    self.assertEqual(json.loads(result), {"backups": name == "mac-mini", "runners": []})
+                    command = ["/Users/replacement/Applications/Keepsake.app/Contents/MacOS/Keepsake", "--scheduled"]
+                    self.assertEqual(json.loads(result), {
+                        "backups": name == "mac-mini", "runners": [],
+                        "curator": command if name == "mac-mini" else [],
+                        "schedule": {
+                            "Day": 1, "Hour": 19, "Minute": 15, "Month": None, "Weekday": None,
+                        } if name == "mac-mini" else None,
+                    })
 
     def test_bootstrap_uses_pinned_tools_with_apple_python_first(self):
         with tempfile.TemporaryDirectory() as folder:
