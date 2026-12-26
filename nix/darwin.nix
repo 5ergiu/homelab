@@ -77,6 +77,13 @@
     };
   };
 
+  # Photos access belongs to the signed-in user and the installed app bundle.
+  launchd.user.agents.keepsake =
+    lib.mkIf (profile.homelab && !recovery && (profile.keepsake or false))
+      {
+        serviceConfig = import ./keepsake.nix profile.home;
+      };
+
   power = lib.mkIf profile.homelab {
     restartAfterPowerFailure = true;
     sleep = {
